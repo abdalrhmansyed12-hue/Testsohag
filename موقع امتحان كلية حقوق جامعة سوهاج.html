@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة امتحانات كلية الحقوق | النخبة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4a0e0e; /* عنابي ملكي */
+            --secondary-color: #d4af37; /* ذهبي */
+            --bg-color: #f4f1ea; /* رخامي */
+            --text-color: #2c2c2c;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Amiri', serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* مربع الإعلان الخاص بعبد الرحمن السيد */
+        .dev-plaque {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(145deg, #d4af37, #b8952e);
+            color: var(--primary-color);
+            padding: 12px 15px;
+            border: 2px solid var(--primary-color);
+            border-radius: 5px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            z-index: 9999;
+            font-size: 0.85rem;
+            text-align: center;
+            max-width: 200px;
+            transition: 0.3s;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .dev-plaque:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+        }
+
+        .dev-plaque strong {
+            display: block;
+            font-size: 1rem;
+            margin-bottom: 5px;
+            border-bottom: 1px solid var(--primary-color);
+        }
+
+        /* الحاويات الرئيسية */
+        .container {
+            max-width: 900px;
+            margin: 80px auto 50px auto; /* ترك مساحة للإعلان */
+            padding: 40px;
+            background: var(--white);
+            border: 3px double var(--secondary-color);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            position: relative;
+            border-radius: 4px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 20px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+        }
+
+        .screen { display: none; }
+        .active { display: block; animation: fadeIn 0.8s; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* الأزرار والمدخلات */
+        input[type="text"] {
+            width: 80%;
+            padding: 15px;
+            margin: 20px 0;
+            border: 1px solid #ccc;
+            font-size: 1.2rem;
+            text-align: center;
+        }
+
+        .btn {
+            background: var(--primary-color);
+            color: var(--secondary-color);
+            padding: 12px 30px;
+            border: 1px solid var(--secondary-color);
+            font-size: 1.2rem;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #631212;
+            color: #fff;
+        }
+
+        /* قائمة الامتحانات */
+        .exam-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .exam-card {
+            background: var(--primary-color);
+            color: var(--secondary-color);
+            padding: 30px 20px;
+            text-align: center;
+            border: 2px solid var(--secondary-color);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .exam-card:hover { transform: scale(1.05); }
+
+        /* الأسئلة */
+        .question-block { margin-bottom: 30px; padding: 20px; border-bottom: 1px solid #eee; }
+        .question-text { font-size: 1.3rem; font-weight: bold; color: var(--primary-color); margin-bottom: 15px; }
+        .options label { display: block; background: #f9f9f9; margin: 10px 0; padding: 12px; border-right: 5px solid var(--secondary-color); cursor: pointer; }
+        .options label:hover { background: #f0ece0; }
+
+        /* النتائج */
+        .result-box { text-align: center; padding: 40px; }
+        .score-circle { width: 150px; height: 150px; line-height: 150px; border-radius: 50%; border: 5px solid var(--secondary-color); margin: 20px auto; font-size: 3rem; color: var(--primary-color); font-weight: bold; }
+
+        footer { text-align: center; margin-top: 50px; font-size: 0.9rem; color: #777; padding-bottom: 20px;}
+        
+        /* للهواتف */
+        @media (max-width: 600px) {
+            .dev-plaque {
+                position: static;
+                margin: 10px auto;
+                max-width: 90%;
+            }
+            .container { margin-top: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- مربع إعلان المطور -->
+<a href="https://wa.me/201141193720" target="_blank" class="dev-plaque">
+    <strong>صُنع بواسطة عبدالرحمن السيد</strong>
+    للتواصل أو لمزيد من الأعمال<br>
+    اضغط هنا عبر واتساب<br>
+    01141193720
+</a>
+
+<div class="container">
+    <header>
+        <h1>ميزان العدالة الأكاديمي</h1>
+        <p>كلية الحقوق | منصة الامتحانات الإلكترونية</p>
+    </header>
+
+    <!-- الشاشة 1: تسجيل الدخول -->
+    <div id="loginScreen" class="screen active">
+        <div style="text-align: center;">
+            <h2>مرحباً بك في المنصة القانونية</h2>
+            <p>يرجى إدخال اسم الطالب الثلاثي للمتابعة</p>
+            <input type="text" id="studentName" placeholder="أدخل الاسم الثلاثي هنا...">
+            <br>
+            <button class="btn" onclick="goToExamList()">دخول الامتحانات</button>
+        </div>
+    </div>
+
+    <!-- الشاشة 2: قائمة الامتحانات -->
+    <div id="listScreen" class="screen">
+        <h2 id="welcomeText" style="text-align: center; margin-bottom: 20px;"></h2>
+        <div class="exam-list">
+            <div class="exam-card" onclick="startExam(0)"><h3>إمتحان واحد</h3><p>علم الإجرام</p></div>
+            <div class="exam-card" onclick="startExam(1)"><h3>إمتحان إثنان</h3><p>العوامل الفردية</p></div>
+            <div class="exam-card" onclick="startExam(2)"><h3>إمتحان ثلاثة</h3><p>النظريات والبيئة</p></div>
+        </div>
+    </div>
+
+    <!-- الشاشة 3: الأسئلة -->
+    <div id="examScreen" class="screen">
+        <h2 id="currentExamTitle" style="text-align:center; color: var(--primary-color);"></h2>
+        <div id="questionsContainer"></div>
+        <div style="text-align: center; margin-top: 30px;">
+            <button class="btn" onclick="calculateResult()">إرسال الإجابات والنتيجة</button>
+        </div>
+    </div>
+
+    <!-- الشاشة 4: النتيجة -->
+    <div id="resultScreen" class="screen">
+        <div class="result-box">
+            <h2 id="studentFinalName"></h2>
+            <div class="score-circle" id="finalScore"></div>
+            <p id="evaluation" style="font-size: 1.5rem; margin-bottom: 20px;"></p>
+            <button class="btn" onclick="backToMenu()">العودة لقائمة الامتحانات</button>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2024 جميع الحقوق محفوظة لكلية الحقوق
+    </footer>
+</div>
+
+<script>
+    // تم إضافة الأسئلة التي زودتني بها في مجموعات مرتبة
+    const allQuestions = [
+        // امتحان 1
+        [
+            { q: "علم الإجرام هو العلم الذي يدرس:", a: ["العقوبة فقط", "القاضي الجنائي", "الجريمة كظاهرة فردية واجتماعية", "نصوص قانون العقوبات فقط"], c: 2 },
+            { q: "يهدف علم الإجرام أساسًا إلى:", a: ["تشديد العقوبات", "معرفة أسباب الجريمة", "إلغاء العقوبة", "الفصل في النزاعات"], c: 1 },
+            { q: "يعتمد علم الإجرام على:", a: ["النصوص القانونية فقط", "التفسير الحرفي للقانون", "أساليب البحث العلمي", "الاجتهاد القضائي"], c: 2 },
+            { q: "من أهم فوائد علم الإجرام بالنسبة للمشرع:", a: ["إلغاء القوانين", "تصنيف الجناة وتقرير معاملة خاصة", "تحديد اختصاص المحاكم", "الفصل في الخصومات"], c: 1 },
+            { q: "يهتم علم الإجرام بدراسة:", a: ["القاضي", "المجني عليه فقط", "المجرم والجريمة", "المحكمة"], c: 2 },
+            { q: "الجريمة في مفهوم المدرسة التقليدية هي:", a: ["مخالفة القيم الأخلاقية", "مخالفة نص قانوني", "سلوك اجتماعي شاذ", "ظاهرة نفسية"], c: 1 },
+            { q: "يُنتقد تعريف المدرسة التقليدية للجريمة لأنه:", a: ["واقعي", "اجتماعي", "شكلي بحت", "علمي"], c: 2 },
+            { q: "المدرسة الوضعية عرفت الجريمة بأنها:", a: ["مخالفة القانون فقط", "سلوك يتعارض مع القيم الأخلاقية السائدة", "خطأ مدني", "فعل مباح"], c: 1 },
+            { q: "من أهم الانتقادات الموجهة للمدرسة الوضعية:", a: ["تجاهل النصوص", "الإخلال بمبدأ الشرعية", "المبالغة في العقوبة", "الجمود"], c: 1 },
+            { q: "يشترط لاعتبار الفعل جريمة:", a: ["الضرر فقط", "القصد الجنائي فقط", "مخالفة نص قانوني + المساس بمصلحة محمية", "العرف الاجتماعي"], c: 2 },
+            { q: "تنقسم العوامل الإجرامية إلى:", a: ["قانونية وقضائية", "فردية واجتماعية", "سياسية واقتصادية", "داخلية وخارجية فقط"], c: 1 },
+            { q: "يقصد بالعوامل الفردية:", a: ["الظروف الاجتماعية", "البيئة الاقتصادية", "الأسباب الخاصة بالمجرم نفسه", "التشريعات"], c: 2 },
+            { q: "يُطلق على دراسة العوامل الفردية أحيانًا:", a: ["علم الاجتماع", "علم السياسة", "علم طبائع المجرم", "علم العقاب"], c: 2 },
+            { q: "تهتم الأنثروبولوجيا الجنائية بدراسة:", a: ["القانون", "العقوبة", "الجوانب العضوية والنفسية للمجرم", "المجني عليه"], c: 2 },
+            { q: "العوامل الاجتماعية تدرس الجريمة باعتبارها:", a: ["خطأ فردي", "ظاهرة اجتماعية", "مسألة قانونية", "مشكلة أخلاقية"], c: 1 },
+            { q: "علم الاجتماع الجنائي يهتم بدراسة:", a: ["العقوبة", "علاقة الجريمة بالظروف الاجتماعية", "القاضي", "القانون فقط"], c: 1 },
+            { q: "من فروع علم الإجرام:", a: ["القانون الدستوري", "علم النفس الجنائي", "القانون الإداري", "الفقه الإسلامي"], c: 1 },
+            { q: "علم النفس الجنائي يدرس:", a: ["نصوص القانون", "الغرائز والانفعالات لدى المجرم", "العقوبة", "المحاكم"], c: 1 },
+            { q: "علم الحياة الجنائي يهتم بـ:", a: ["العقوبة", "شخصية المجرم عبر مراحل حياته", "المجني عليه", "القاضي"], c: 1 },
+            { q: "علم الإجرام يختلف عن علم العقاب من حيث:", a: ["الهدف", "الوسيلة", "الموضوع", "النتيجة"], c: 2 }
+        ],
+        // امتحان 2
+        [
+            { q: "موضوع علم العقاب هو:", a: ["أسباب الجريمة", "الجزاء الجنائي وأهدافه", "شخصية المجرم", "الظاهرة الاجتماعية"], c: 1 },
+            { q: "الجزاء الجنائي يهدف إلى:", a: ["الانتقام", "مكافحة السلوك الإجرامي", "التعويض المدني", "الصلح"], c: 1 },
+            { q: "قانون العقوبات يدرس الجريمة باعتبارها:", a: ["ظاهرة اجتماعية", "حقيقة قانونية", "حالة نفسية", "انحراف أخلاقي"], c: 1 },
+            { q: "علم الإجرام يعتمد في دراسته على:", a: ["القياس", "المنهج التجريبي", "الاستحسان", "العرف"], c: 1 },
+            { q: "المنهج التجريبي يعتمد على:", a: ["الافتراض", "الملاحظة والتجربة", "القياس", "النصوص"], c: 1 },
+            { q: "البحث العضوي يهتم بدراسة:", a: ["المجتمع", "أعضاء جسم المجرم", "القانون", "العقوبة"], c: 1 },
+            { q: "البحث النفسي يهتم بـ:", a: ["شكل الجريمة", "الحالة النفسية للمجرم", "القاضي", "المجني عليه"], c: 1 },
+            { q: "البحث الاجتماعي يركز على:", a: ["النصوص", "البيئة والظروف الاجتماعية", "العقوبة", "المحكمة"], c: 1 },
+            { q: "الأسلوب الإحصائي يستخدم:", a: ["لتفسير النصوص", "لدراسة الظاهرة بالأرقام", "لتحديد العقوبة", "لإصدار الأحكام"], c: 1 },
+            { q: "طريقة الإحصاء المكاني تدرس الجريمة:", a: ["في زمن واحد", "في أماكن مختلفة", "في زمنين مختلفين", "في محكمة واحدة"], c: 1 },
+            { q: "طريقة الإحصاء الزماني تدرس الجريمة:", a: ["في أماكن مختلفة", "في فترات زمنية مختلفة", "في دولة واحدة فقط", "في قضية واحدة"], c: 1 },
+            { q: "من عيوب الأسلوب الإحصائي:", a: ["الدقة", "الشمول", "عدم تمثيله للرقم الحقيقي للجريمة", "الموضوعية"], c: 2 },
+            { q: "الرقم المظلم للجريمة يعني:", a: ["الجرائم المعاقب عليها", "الجرائم غير المسجلة", "الجرائم الخطيرة", "الجرائم السياسية"], c: 1 },
+            { q: "يرجع ظهور علم الإجرام كعلم مستقل إلى:", a: ["القرن السابع عشر", "القرن التاسع عشر", "القرن الخامس عشر", "القرن العشرين"], c: 1 },
+            { q: "المدرسة الوضعية ظهرت في:", a: ["فرنسا", "إيطاليا", "إنجلترا", "ألمانيا"], c: 1 },
+            { q: "من رواد المدرسة الوضعية:", a: ["سقراط", "لومبروزو", "أفلاطون", "أرسطو"], c: 1 },
+            { q: "لومبروزو أرجع الجريمة إلى:", a: ["العوامل الاجتماعية فقط", "العيوب الجسمية والخلقية", "القيم الأخلاقية", "التشريع"], c: 1 },
+            { q: "انتُقدت نظرية لومبروزو لأنها:", a: ["علمية", "تجاهلت العوامل الاجتماعية", "شاملة", "واقعية"], c: 1 },
+            { q: "جاروفالو أضاف:", a: ["العقوبة", "العوامل الاجتماعية", "السياسة الجنائية", "القصد الجنائي"], c: 1 },
+            { q: "أنريكو فيري قسم العوامل إلى:", a: ["فردية فقط", "اجتماعية فقط", "داخلية وطبيعية واجتماعية", "قانونية ونفسية"], c: 2 }
+        ],
+        // امتحان 3
+        [
+            { q: "يُعد لومبروزو رائدًا للنظرية:", a: ["النفسية", "الاجتماعية", "العضوية", "الاقتصادية"], c: 2 },
+            { q: "انتهى لومبروزو من فحوصاته إلى أن المجرم:", a: ["شخص عادي", "إنسان شاذ", "ضحية المجتمع", "مسؤول أخلاقيًا فقط"], c: 1 },
+            { q: "سيجموند فرويد يُعد رائدًا للنظرية:", a: ["العضوية", "الاجتماعية", "النفسية", "الطبيعية"], c: 2 },
+            { q: "الجزء الذي يمثل الجانب المثالي للنفس البشرية هو:", a: ["الذات", "العقل", "الضمير", "الغريزة"], c: 2 },
+            { q: "عقدة أوديب تعني:", a: ["الشعور بالذنب", "ازدواج الحب والكراهية تجاه أحد الوالدين", "القلق المرضي", "الخوف الاجتماعي"], c: 1 },
+            { q: "عامل الوراثة يورث:", a: ["الجريمة نفسها", "الاستعداد الإجرامي", "السلوك الإجرامي الكامل", "نوع الجريمة"], c: 1 },
+            { q: "المرض الذي يتميز بالانعزال عن المجتمع والاستسلام للخيال هو:", a: ["الهوس", "الاكتئاب", "انفصام الشخصية", "القلق"], c: 2 },
+            { q: "تكثر جرائم العنف في:", a: ["الشتاء", "الخريف", "الصيف", "الربيع"], c: 2 },
+            { q: "تكثر جرائم الأموال غالبًا في:", a: ["الصيف", "الشتاء", "الربيع", "الخريف"], c: 1 },
+            { q: "يرى ديتوليو أن الفقر:", a: ["سبب حتمي للجريمة", "عامل مهيئ", "لا علاقة له بالجريمة", "سبب مباشر دائم"], c: 1 },
+            { q: "من أخطر الأمراض النفسية التي قد تدفع للجريمة:", a: ["القلق", "النيوراستينيا", "الاكتئاب", "الرهاب"], c: 1 },
+            { q: "الأمراض التي تصيب الملكات الذهنية تُسمى:", a: ["أمراض نفسية", "أمراض عقلية", "أمراض عضوية", "أمراض سلوكية"], c: 1 },
+            { q: "تفريد العقاب يعني:", a: ["تشديد العقوبة", "مراعاة شخصية المجرم", "إلغاء العقوبة", "توحيد الجزاء"], c: 1 },
+            { q: "الرقم المظلم للجريمة يشير إلى:", a: ["الجرائم الخطيرة", "الجرائم غير المبلغ عنها", "الجرائم المعاقب عليها", "الجرائم السياسية"], c: 1 },
+            { q: "اهتمت المدرسة الوضعية بـ:", a: ["النص القانوني", "شخصية المجرم", "المجني عليه", "المحكمة"], c: 1 },
+            { q: "أنكر أنصار المدرسة الوضعية:", a: ["وجود الجريمة", "حرية الاختيار", "المسؤولية", "العقوبة"], c: 1 },
+            { q: "مبدأ الجبر يؤدي إلى:", a: ["تشديد العقوبة", "التركيز على التدابير الاحترازية", "إلغاء القانون", "توحيد الجزاء"], c: 1 },
+            { q: "الهدف النهائي لعلم الإجرام هو:", a: ["زيادة العقوبات", "مكافحة الجريمة والحد منها", "إلغاء المسؤولية", "تشديد القوانين"], c: 1 },
+            { q: "انخفاض الأسعار يؤدي غالبًا إلى:", a: ["زيادة الجريمة", "انخفاض الظاهرة الإجرامية", "ثبات الجريمة", "انتشار العنف"], c: 1 },
+            { q: "يُعد علم الإجرام من العلوم:", a: ["القاعدية", "المعيارية", "الوصفية", "الفلسفية"], c: 2 }
+        ]
+    ];
+
+    let currentExam = [];
+    let userName = "";
+
+    function showScreen(id) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+    }
+
+    function goToExamList() {
+        userName = document.getElementById('studentName').value;
+        if(userName.length < 10) { alert("من فضلك أدخل الاسم الثلاثي"); return; }
+        document.getElementById('welcomeText').innerText = "أهلاً بك يا سيادة المستشار: " + userName;
+        showScreen('listScreen');
+    }
+
+    function startExam(idx) {
+        currentExam = allQuestions[idx];
+        document.getElementById('currentExamTitle').innerText = "امتحان رقم " + (idx+1);
+        const container = document.getElementById('questionsContainer');
+        container.innerHTML = "";
+        
+        currentExam.forEach((q, i) => {
+            let options = "";
+            q.a.forEach((opt, oi) => {
+                options += `<label><input type="radio" name="q${i}" value="${oi}"> ${opt}</label>`;
+            });
+            container.innerHTML += `<div class="question-block">
+                <p class="question-text">${i+1}. ${q.q}</p>
+                <div class="options">${options}</div>
+            </div>`;
+        });
+        showScreen('examScreen');
+    }
+
+    function calculateResult() {
+        let score = 0;
+        currentExam.forEach((q, i) => {
+            const selected = document.querySelector(`input[name="q${i}"]:checked`);
+            if(selected && parseInt(selected.value) === q.c) score++;
+        });
+
+        document.getElementById('studentFinalName').innerText = "الطالب: " + userName;
+        document.getElementById('finalScore').innerText = score + " / 20";
+        document.getElementById('evaluation').innerText = score >= 10 ? "ناجح - تهانينا" : "راسب - حظاً موفقاً";
+        showScreen('resultScreen');
+    }
+
+    function backToMenu() { showScreen('listScreen'); }
+</script>
+</body>
+</html>
